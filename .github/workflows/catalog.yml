@@ -1,0 +1,76 @@
+name: Max Card catalog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PUBLIC_PRODUCT_IDS != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check products without logging customer data
+        env:
+          MAX_CARD_API_TOKEN: ${{ secrets.MAX_CARD_API_TOKEN }}
+          PUBLIC_IDS: ${{ vars.PUBLIC_PRODUCT_IDS }}
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,datetime,math
+          token=os.environ.pop('MAX_CARD_API_TOKEN','').strip()
+          if not token or not token.isascii() or not token.isprintable():
+              raise SystemExit('Set MAX_CARD_API_TOKEN in Actions secrets')
+          ids={x.strip() for x in os.environ['PUBLIC_IDS'].split(',') if x.strip()}
+          if any(not x.isdecimal() for x in ids):
+              raise SystemExit('Use comma-separated numeric IDs')
+          res=subprocess.run(['curl','-fsS','--max-time','45','-H','@-','https://api.max-card.store/client/api/products'],input=('api-token: '+token+'\n').encode(),capture_output=True)
+          if res.returncode: raise SystemExit('Products GET failed')
+          try: rows=json.loads(res.stdout)
+          except ValueError: raise SystemExit('Expected JSON')
+          if not isinstance(rows,list) or not rows or not all(isinstance(r,dict) for r in rows):
+              raise SystemExit('Unexpected catalog')
+          out=[]
+          valid=0
+          for r in rows:
+              try: price=float(r['price'])
+              except (KeyError,ValueError,TypeError,OverflowError): continue
+              if not math.isfinite(price) or price<=0 or not isinstance(r.get('name'),str) or not r['name'].strip() or type(r.get('available')) is not bool: continue
+              valid+=1
+              if str(r.get('id')) not in ids: continue
+              qty=r.get('qty_values')
+              minimum=qty.get('min') if isinstance(qty,dict) else None
+              if isinstance(qty,list):
+                  values=[float(x) for x in qty if str(x).replace('.','',1).isdigit() and str(x)!='.']
+                  minimum=min(values,default=None)
+              out.append(dict(id=str(r['id']),name=r['name'],price=price,available=r['available'],minimum=str(minimum) if str(minimum).isdigit() else None))
+          if not valid: raise SystemExit('No valid product with price and availability')
+          print('Product fields verified')
+          if ids:
+              payload=json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),products=out),ensure_ascii=False,allow_nan=False)
+              if token in payload: raise SystemExit('Invalid public data')
+              open('catalog.json','w').write(payload)
+          PY
+      - if: vars.PUBLIC_PRODUCT_IDS != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-catalog
+          path: catalog.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: check
+    if: vars.PUBLIC_PRODUCT_IDS != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-catalog
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add catalog.json
+          git diff --cached --quiet || (git commit -m 'Update approved public offers' && git push)
