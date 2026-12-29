@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Max Card • تقويم 2027</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1400px;
+      padding: 3vw;
+      color: #f6f3ff;
+      background:
+        radial-gradient(ellipse at 75% 0, #321557, transparent 60%), #0c0b18;
+      font:
+        16px/1.65 Tahoma,
+        Arial,
+        sans-serif;
+      min-height: 100vh;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    strong {
+      font: bold 20px Arial;
+      letter-spacing: 1px;
+    }
+    strong i {
+      display: inline-block;
+      transform: rotate(45deg);
+      width: 19px;
+      height: 19px;
+      border: 4px double #ddb8ff;
+      background: #954bff;
+      box-shadow: 0 0 18px #984afe;
+      margin-right: 14px;
+    }
+    small,
+    p,
+    label {
+      color: #bcb6d6;
+      font-size: 14px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 6px 0 14px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    h2 {
+      font-size: 21px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: #201d36;
+      border: 1px solid #ffffff1a;
+      border-radius: 12px;
+      padding: 9px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover {
+      background: #47346b;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .primary {
+      background: #8146e6;
+      font-weight: bold;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+    }
+    section,
+    aside,
+    details {
+      min-width: 0;
+      background: #151329ee;
+      border: 1px solid #ffffff16;
+      border-radius: 24px;
+      padding: 20px;
+    }
+    details {
+      margin-top: 18px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      margin: 18px 0;
+    }
+    .grid button {
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff06;
+    }
+    .grid .paid {
+      background: #482677;
+      color: #eadbff;
+    }
+    .grid .selected {
+      outline: 2px solid #bd96ff;
+      background: #753dda;
+      color: white;
+    }
+    .grid small {
+      font-size: 12px;
+      color: inherit;
+    }
+    .done {
+      color: #66efc6 !important;
+    }
+    nav button {
+      padding: 5px 16px;
+      font-size: 20px;
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stats div {
+      flex: 1;
+      background: linear-gradient(120deg, #31234f, #1d1933);
+      padding: 14px;
+      border: 1px solid #ffffff12;
+      border-radius: 18px;
+    }
+    .stats b {
+      display: block;
+      font-size: 22px;
+    }
+    .mint {
+      color: #6ce9cb;
+    }
+    .tag {
+      color: #dcbbff;
+    }
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin: 5px 0 12px;
+    }
+    textarea {
+      resize: vertical;
+      font-size: 15px;
+    }
+    #status {
+      display: block;
+      margin: 10px 0;
+    }
+    a {
+      color: #d6bdff;
+    }
+    label {
+      display: block;
+      flex: 1;
+    }
+    #copy {
+      flex: 1;
+    }
+    #finish {
+      flex: 1;
+    }
+    #brief {
+      background: #0f0e20;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    footer {
+      text-align: center;
+      margin: 18px;
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .grid button {
+        height: 60px;
+      }
+    }
+    @media (max-width: 550px) {
+      section,
+      aside,
+      details {
+        padding: 12px;
+      }
+      .grid {
+        gap: 4px;
+      }
+      .grid button {
+        padding: 0;
+        height: 51px;
+      }
+      .grid small {
+        font-size: 10px;
+      }
+      .stats {
+        gap: 5px;
+      }
+      .stats div {
+        padding: 8px;
+      }
+      .stats b,
+      strong {
+        font-size: 16px;
+      }
+      small,
+      label {
+        font-size: 12px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      header {
+        margin: 12px 0;
+      }
+      .grid > small {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <header>
+    <strong dir="ltr"><i></i>MAX CARD <span class="tag">/ 27</span></strong
+    ><button id="today">اليوم بتوقيت دمشق</button>
+  </header>
+  <h1>تقويم التسويق</h1>
+  <div class="stats">
+    <div><small>الحملات بالشهر</small><b>٢ × ٥ أيام</b></div>
+    <div><small>ميزانية الشهر</small><b class="tag">50 $</b></div>
+    <div><small>إنجاز الشهر</small><b id="progress" class="mint"></b></div>
+  </div>
+  <main>
+    <section>
+      <nav>
+        <button id="prev" aria-label="السابق">→</button>
+        <h2 id="titleMonth"></h2>
+        <button id="next" aria-label="التالي">←</button>
+      </nav>
+      <div class="grid" id="calendar"></div>
+      <small
+        >🟣 تمويل · 25 $ لكل حملة　
+        <span class="mint">✓ تم الإنجاز</span></small
+      >
+      <details>
+        <summary>ربط عروض المتجر</summary>
+        <p>
+          تظهر فقط العروض المعتمدة للنشر. بعد إعداد المفتاح في GitHub شغّل
+          الاختبار، ثم حدّد أرقام المنتجات العامة حسب تعليمات المستودع.
+        </p>
+        <a
+          href="https://github.com/habbdfhfxxsjhk/cardcontrol/actions/workflows/catalog.yml"
+          >فتح الاختبار</a
+        >
+        ·
+        <a href="https://github.com/habbdfhfxxsjhk/cardcontrol#readme"
+          >الإعدادات</a
+        >
+      </details>
+      <details>
+        <summary>حاسبة ربح الشهر بالدولار</summary>
+        <p>حساب مؤقت لا يُحفظ. أدخل ربح الطلبات بعد تكلفة الخدمات.</p>
+        <div class="row">
+          <label>ربح الطلبات<input id="gross" type="number" step="any" /></label
+          ><label>الإعلانات<input type="number" id="ads" value="50" /></label
+          ><label
+            >باقي المصاريف<input type="number" id="costs" min="0"
+          /></label>
+        </div>
+        <output class="mint" id="net"></output>
+      </details>
+    </section>
+    <aside id="panel">
+      <small class="tag" id="dateLabel"></small>
+      <h2 id="task"></h2>
+      <p id="brief"></p>
+      <label
+        >الخدمة أو الباقة<input
+          id="product"
+          list="options"
+          placeholder="اكتب الاسم أو اختر من العروض"
+          autocomplete="off" /></label
+      ><datalist id="options"></datalist><small id="status"></small>
+      <div class="row">
+        <label
+          >نوع المحتوى<select id="format">
+            <option>ريلز</option>
+            <option>صورة</option>
+            <option>قصة</option>
+          </select></label
+        ><label>وقت تجريبي بدمشق<input type="time" id="hour" /></label>
+      </div>
+      <label
+        >مسودة قابلة للتعديل<textarea id="draft" rows="5"></textarea>
+      </label>
+      <div class="row">
+        <button id="copy">نسخ النص</button
+        ><button class="primary" id="finish">تم الإنجاز ✓</button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <small
+      >التعديلات محفوظة في هذا المتصفح على نفس النطاق. تجنّب إدخال الأسرار
+      وبيانات العملاء. النشر والتمويل يدويان.</small
+    >
+  </footer>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      months =
+        "كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين الأول|تشرين الثاني|كانون الأول".split(
+          "|",
+        );
+    const themes = [
+      "أول طلب",
+      "الدردشة واللايف",
+      "تجربة الدفع",
+      "توسيع خدمات الوكلاء",
+      "الألعاب",
+      "الاشتراكات",
+      "عودة العملاء",
+      "توصيات العملاء",
+      "مقارنة الباقات",
+      "ثقة العملاء",
+      "العروض الموسمية",
+      "تجديد الاشتراكات",
+    ];
+    const ideas = [
+      [
+        "اختيار الباقة",
+        "صورة",
+        "اعرض الفرق بين باقتين لنفس التطبيق وحدّد الكمية لكل خيار.",
+        "محتار أي باقة تختار؟",
+      ],
+      [
+        "خطوات الشحن",
+        "ريلز",
+        "سجّل اختيار الخدمة وإدخال المعرّف التجريبي ومراجعة السعر قبل التأكيد.",
+        "كيف بتشحن بخطوات بسيطة؟",
+      ],
+      [
+        "تجربة عميل",
+        "قصة",
+        "شارك تجربة بإذن صاحبها بعد إخفاء البيانات، أو جاوب عن سؤال متكرر.",
+        "شو بتحب تعرف قبل أول طلب؟",
+      ],
+      [
+        "طريقة الدفع",
+        "ريلز",
+        "اشرح طريقة دفع متاحة اليوم من البداية حتى تأكيد الإيداع.",
+        "كيف بتضيف رصيد لحسابك؟",
+      ],
+      [
+        "سعر اليوم",
+        "صورة",
+        "راجع سعر الباقة والكمية قبل النشر واكتب تاريخ العرض.",
+        "شو سعر الباقة اليوم؟",
+      ],
+      [
+        "خدمات الوكلاء",
+        "ريلز",
+        "اعرض مثالاً لتلبية طلبين لتطبيقين مختلفين من حساب واحد.",
+        "مضيفينك بيستخدموا أكتر من تطبيق؟",
+      ],
+      [
+        "تصويت",
+        "قصة",
+        "اسأل جمهورك عن التطبيق اللي بدهم تشوفه بالحملة القادمة.",
+        "شو التطبيق اللي بدك نشحنه بالمرة الجاية؟",
+      ],
+    ];
+    let m = 0,
+      d = 1,
+      items = [],
+      updated = 0,
+      rec = {},
+      loading = true;
+    const key = (day = d) => "mc27-" + m + "-" + day,
+      read = (k) => JSON.parse(localStorage.getItem(k) || "{}"),
+      save = () => localStorage.setItem(key(), JSON.stringify(rec));
+    const days = () => new Date(2027, m + 1, 0).getDate(),
+      paid = (n) => n <= 5 || (n >= 15 && n <= 19);
+    function grid() {
+      $("titleMonth").textContent = months[m] + " 2027";
+      $("prev").disabled = m === 0;
+      $("next").disabled = m === 11;
+      const g = $("calendar");
+      g.replaceChildren();
+      for (const w of "أحد اثنين ثلاثاء أربعاء خميس جمعة سبت".split(" ")) {
+        let s = document.createElement("small");
+        s.textContent = w;
+        g.append(s);
+      }
+      for (let i = 0; i < new Date(2027, m, 1).getDay(); i++)
+        g.append(document.createElement("span"));
+      let count = 0;
+      for (let i = 1; i <= days(); i++) {
+        let b = document.createElement("button"),
+          done = read(key(i)).done;
+        if (done) count++;
+        b.className =
+          (paid(i) ? "paid " : "") +
+          (i === d ? "selected " : "") +
+          (done ? "done" : "");
+        b.textContent = i;
+        let s = document.createElement("small");
+        s.textContent = done ? "✓" : paid(i) ? "مموّل" : "نشر";
+        b.append(s);
+        b.onclick = () => {
+          d = i;
+          show();
+          if (innerWidth <= 900)
+            $("panel").scrollIntoView({ behavior: "smooth" });
+        };
+        g.append(b);
+      }
+      $("progress").textContent = count + " / " + days();
+    }
+    function idea() {
+      if (!paid(d)) return ideas[(d + m * 3) % ideas.length];
+      const step = d <= 5 ? d - 1 : d - 15;
+      return [
+        (d <= 5 ? "حملة العملاء" : "حملة الوكلاء") + " · " + (step + 1) + "/5",
+        "ريلز",
+        [
+          "ابدأ بميزانية إجمالية 25 دولار لخمس أيام. اعرض تجربة طلب حقيقية ببيانات مخفية.",
+          "راجع النقرات والأسئلة وتأكد من رابط الخدمة.",
+          "قارن عدد أول الطلبات بتكلفة الحملة حتى اليوم.",
+          "راجع التوفر والسعر وأجب عن الاعتراض الأكثر تكراراً.",
+          "سجّل الإنفاق وعدد العملاء الجدد وربح الطلبات وقرّر ما يستحق التكرار.",
+        ][step],
+        d <= 5 ? "بدّك تشحن وتركّز بلعبك؟" : "بدّك توفّر شحن لأكتر من تطبيق؟",
+      ];
+    }
+    function preview() {
+      let name = $("product").value.trim(),
+        item =
+          items.find((i) => i.name + " #" + i.id === name) ||
+          items.find(
+            (i) =>
+              i.name === name &&
+              items.filter((j) => j.name === name).length === 1,
+          );
+      let fresh = Date.now() - updated < 86400000 && updated <= Date.now();
+      $("status").textContent = item
+        ? (!item.available
+            ? "غير متوفر"
+            : !fresh
+              ? "السعر قديم، راجعه قبل النشر"
+              : item.price +
+                " USD · أقل كمية " +
+                (item.minimum || "غير محددة")) +
+          " · تحديث " +
+          new Date(updated).toLocaleString("ar-SY", {
+            timeZone: "Asia/Damascus",
+          })
+        : loading
+          ? "جاري التحقق من العروض…"
+          : items.length
+            ? "اختر عرضاً من القائمة لمراجعة السعر"
+            : "إدخال يدوي · لا توجد عروض متصلة حالياً";
+      const action =
+        $("format").value === "ريلز"
+          ? "شوف الخطوات بالفيديو."
+          : $("format").value === "قصة"
+            ? "شاركنا رأيك."
+            : "شوف التفاصيل بالصورة.";
+      $("draft").value =
+        rec.draft ??
+        [
+          idea()[3],
+          item?.name || name,
+          action,
+          "بدّك تشحن؟ ماكس كارد 💜",
+          "https://max-card.store/",
+        ]
+          .filter(Boolean)
+          .join("\n");
+    }
+    function show() {
+      if ($("gross").dataset.month !== String(m)) {
+        $("gross").dataset.month = m;
+        $("gross").value = $("costs").value = $("net").textContent = "";
+        $("ads").value = "50";
+      }
+      rec = read(key());
+      grid();
+      const a = idea();
+      $("dateLabel").textContent = d + " " + months[m] + " · " + themes[m];
+      $("task").textContent = a[0];
+      $("brief").textContent = a[2];
+      $("format").value = rec.format || a[1];
+      $("hour").value = rec.hour || (d % 2 ? "20:00" : "17:00");
+      $("product").value = rec.product || "";
+      $("finish").textContent = rec.done ? "تراجع عن الإنجاز" : "تم الإنجاز ✓";
+      preview();
+    }
+    for (const id of ["product", "hour", "format", "draft"])
+      $(id).oninput = () => {
+        rec[id] = $(id).value;
+        save();
+        if (id !== "draft") preview();
+      };
+    $("finish").onclick = () => {
+      rec.done = !rec.done;
+      save();
+      show();
+    };
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("draft").value);
+        $("copy").textContent = "تم النسخ";
+        setTimeout(() => ($("copy").textContent = "نسخ النص"), 1400);
+      } catch {
+        $("draft").select();
+      }
+    };
+    $("prev").onclick = () => {
+      m--;
+      d = 1;
+      show();
+    };
+    $("next").onclick = () => {
+      m++;
+      d = 1;
+      show();
+    };
+    for (const id of ["gross", "costs", "ads"])
+      $(id).oninput = () => {
+        const values = ["gross", "costs", "ads"].map((x) => $(x).value);
+        const net = values[0] - values[1] - values[2];
+        $("net").textContent = values.includes("")
+          ? "أكمل الحقول الثلاثة"
+          : "الصافي " +
+            net.toFixed(2) +
+            " $ · متوسط اليوم " +
+            (net / days()).toFixed(2) +
+            " $";
+      };
+    function today() {
+      let [y, mo, day] = new Date()
+        .toLocaleDateString("sv-SE", { timeZone: "Asia/Damascus" })
+        .split("-")
+        .map(Number);
+      m = y === 2027 ? mo - 1 : 0;
+      d = y === 2027 ? day : 1;
+      show();
+      $("today").textContent = y === 2027 ? "اليوم بتوقيت دمشق" : "بداية 2027";
+    }
+    $("today").onclick = today;
+    today();
+    fetch(
+      "https://raw.githubusercontent.com/habbdfhfxxsjhk/cardcontrol/main/catalog.json",
+      { cache: "no-store" },
+    )
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        updated = Date.parse(data.updated);
+        items = data.products.filter(
+          (i) =>
+            typeof i.name === "string" &&
+            Number.isFinite(i.price) &&
+            i.price > 0,
+        );
+        for (const i of items) {
+          let o = document.createElement("option");
+          o.value = i.name + " #" + i.id;
+          $("options").append(o);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        loading = false;
+        preview();
+      });
+  </script>
+</html>
